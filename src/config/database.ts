@@ -1,15 +1,15 @@
-const { Sequelize } = require("sequelize");
-require("dotenv").config();
+import { Sequelize } from "sequelize";
+import dotenv from "dotenv";
 
-const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASS,
+dotenv.config();
+
+export const sequelize = new Sequelize(
+  process.env.DB_NAME as string,
+  process.env.DB_USER as string,
+  process.env.DB_PASS as string,
   {
-    host: process.env.DB_HOST,
+    host: process.env.DB_HOST as string,
     dialect: "mysql",
-    logging: false, 
+    logging: false,
   }
 );
-
-module.exports = sequelize;
